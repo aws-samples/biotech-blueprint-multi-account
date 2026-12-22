@@ -1,3 +1,12 @@
+> [!WARNING]
+> **This repository is archived and no longer maintained.**
+>
+> This sample was published as a reference architecture and has not been updated since January 2022. It is provided as-is and should not be deployed to production without a full security review.
+>
+> **Known issue:** In `lib/identity-stack.ts`, the resource policy on the AD Connector and related secrets grants `secretsmanager:*` to any principal in the AWS Organization (`aws:PrincipalOrgID`), and the KMS key grants `kms:Decrypt` to the Organization. If you deployed this blueprint, scope these policies to the specific consuming account ARNs with read-only actions (`secretsmanager:GetSecretValue`, `secretsmanager:DescribeSecret`) and narrow the KMS grant the same way.
+>
+> All settings in this blueprint should be reviewed and adjusted to your organization's own security requirements. For current multi-account guidance, see [AWS Control Tower](https://aws.amazon.com/controltower/) and the [Landing Zone Accelerator on AWS](https://aws.amazon.com/solutions/implementations/landing-zone-accelerator-on-aws/).
+
 # Biotech Blueprint 2.0 Deployment Instructions
 
 ![](https://github.com/aws-samples/biotech-blueprint-multi-account/raw/mainline/docs/images/a97a2tUIs8ZnsloZV9h1xQ.png)
